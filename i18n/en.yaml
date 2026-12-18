@@ -16,3 +16,9 @@
   translation: Skills & Proficiency
 - id: summary
   translation: Career Profile
+- id: notFound
+  translation: Page Not Found
+- id: notFoundMessage
+  translation: Sorry, that page doesn't exist.
+- id: backToCV
+  translation: Back to the CV
