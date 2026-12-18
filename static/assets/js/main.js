@@ -1,25 +1,16 @@
-jQuery(document).ready(function($) {
+// Start each skill bar empty, then grow it to its level once the page has loaded
+var bars = document.querySelectorAll('.level-bar-inner');
 
+bars.forEach(function (bar) {
+    bar.style.width = '0';
+});
 
-    /*======= Skillset *=======*/
-    
-    
-    $('.level-bar-inner').css('width', '0');
-    
-    $(window).on('load', function() {
-
-        $('.level-bar-inner').each(function() {
-        
-            var itemWidth = $(this).data('level');
-            
-            $(this).animate({
-                width: itemWidth
-            }, 800);
-            
+window.addEventListener('load', function () {
+    bars.forEach(function (bar) {
+        bar.style.width = bar.dataset.level;
+        bar.animate([{ width: '0' }, { width: bar.dataset.level }], {
+            duration: 800,
+            easing: 'ease-in-out',
         });
-
     });
-   
-    
-
 });

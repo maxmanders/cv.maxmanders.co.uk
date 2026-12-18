@@ -17,7 +17,7 @@ params:
     list:
       - class: max@maxmanders.co.uk
         icon: fa-envelope
-        url: 'mailto: max@maxmanders.co.uk'
+        url: 'mailto:max@maxmanders.co.uk'
         title: max@maxmanders.co.uk
       - class: phone
         icon: fa-phone
