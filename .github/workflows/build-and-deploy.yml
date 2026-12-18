@@ -1,26 +1,32 @@
 name: build-and-deploy
 on: push
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   deploy:
     name: build-and-deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: install-hugo
         run: |
-          HUGO_DOWNLOAD=hugo_extended_${HUGO_VERSION}_Linux-64bit.tar.gz
+          HUGO_DOWNLOAD=hugo_withdeploy_${HUGO_VERSION}_linux-amd64.tar.gz
           wget https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_DOWNLOAD}
           tar xvzf ${HUGO_DOWNLOAD} hugo
           mv hugo $HOME/hugo
         env:
-          HUGO_VERSION: 0.101.0
+          HUGO_VERSION: 0.172.3
       - name: hugo-build
-        run: $HOME/hugo -v
+        run: $HOME/hugo --logLevel info
+      - name: aws-credentials
+        if: github.ref == 'refs/heads/main'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::226304030120:role/github-actions-cv-maxmanders-co-uk
+          aws-region: eu-west-1
       - name: hugo-deploy
         if: github.ref == 'refs/heads/main'
-        run: $HOME/hugo -v deploy --maxDeletes -1
-        env:
-          AWS_REGION: 'eu-west-1'
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: $HOME/hugo deploy --logLevel info --maxDeletes -1
