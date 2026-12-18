@@ -1,0 +1,92 @@
+/*
+ * Nord light colour scheme
+ *
+ * Overrides the colours in screen.css with the Nord palette
+ * (https://www.nordtheme.com/docs/colors-and-palettes). Load after it.
+ *
+ * Frost is too light for text on Snow Storm to meet WCAG AA contrast, so it's
+ * only used for icons, skill bars and hover states; text uses Polar Night.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Polar Night */
+  --nord0: #2e3440;
+  --nord2: #434c5e;
+  --nord3: #4c566a;
+
+  /* Snow Storm */
+  --nord4: #d8dee9;
+  --nord5: #e5e9f0;
+  --nord6: #eceff4;
+
+  /* Frost */
+  --nord8: #88c0d0;
+  --nord10: #5e81ac;
+}
+
+/* Body */
+body {
+  color: var(--nord2);
+  background: var(--nord4);
+}
+a {
+  color: var(--nord0);
+}
+a:hover,
+a:focus {
+  color: var(--nord10);
+}
+::selection {
+  background-color: var(--nord8);
+}
+
+/* Sidebar */
+.wrapper,
+.sidebar-wrapper {
+  background: var(--nord5);
+}
+.sidebar-wrapper,
+.sidebar-wrapper a,
+.sidebar-wrapper .profile-container {
+  color: var(--nord0);
+}
+.sidebar-wrapper a:hover,
+.sidebar-wrapper a:focus {
+  color: var(--nord10);
+}
+.sidebar-wrapper .profile-container {
+  background: var(--nord4);
+}
+.sidebar-wrapper .tagline,
+.sidebar-wrapper .education-container .meta,
+.sidebar-wrapper .education-container .time,
+.sidebar-wrapper .language-container .lang-desc {
+  color: var(--nord3);
+}
+
+/* Main */
+.main-wrapper {
+  background: var(--nord6);
+}
+.main-wrapper .section-title,
+.main-wrapper .job-title {
+  color: var(--nord0);
+}
+.main-wrapper .section-title .fa {
+  color: var(--nord6);
+  background: var(--nord10);
+}
+.main-wrapper .time,
+.main-wrapper .company {
+  color: var(--nord3);
+}
+
+/* Skills */
+.skillset .level-bar {
+  background: var(--nord4) !important;
+}
+.skillset .level-bar-inner {
+  background: var(--nord10) !important;
+}
