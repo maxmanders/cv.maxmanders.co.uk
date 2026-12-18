@@ -1,9 +1,10 @@
 baseurl: 'https://cv.maxmanders.co.uk/'
 locale: en-gb
 title: Max Manders
-disableRSS: true
-disableSitemap: false
-disable404: false
+disableKinds:
+  - rss
+  - taxonomy
+  - term
 params:
   description: Max Manders | Curriculum Vitae
   author: Max Manders
