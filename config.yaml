@@ -1,5 +1,5 @@
 baseurl: 'https://cv.maxmanders.co.uk/'
-languageCode: en-gb
+locale: en-gb
 title: Max Manders
 disableRSS: true
 disableSitemap: false
