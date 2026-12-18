@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+    {{ partial "lang.html" . }}
+<head>
+    {{ partial "head.html" . }}
+</head>
+
+<body>
+    <div class="wrapper">
+
+    {{ partial "sidebar.html" . }}
+
+	<div class="main-wrapper">
+
+            <section class="section summary-section">
+                <h2 class="section-title"><i class="fa fa-exclamation-circle"></i>{{ i18n "notFound" }}</h2>
+                <div class="summary">
+                    <p>{{ i18n "notFoundMessage" }}</p>
+                    <p><a href="{{ .Site.BaseURL }}"><i class="fa fa-arrow-left"></i> {{ i18n "backToCV" }}</a></p>
+                </div><!--//summary-->
+            </section><!--//section-->
+
+	</div><!--//main-body-->
+    </div>
+</body>
+</html>
