@@ -9,3 +9,8 @@ serve:
 # Build the site into public/, as CI does
 build:
     hugo --logLevel info
+
+# Print the CV to PDF with headless Chrome, as CI does on deploy
+pdf output="public/cv-maxmanders.pdf":
+    mkdir -p {{ parent_directory(output) }}
+    scripts/print-pdf.sh {{ quote(output) }}
