@@ -20,6 +20,13 @@ jobs:
           mv hugo $HOME/hugo
       - name: hugo-build
         run: $HOME/hugo --logLevel info
+      - name: print-pdf
+        run: PATH="$HOME:$PATH" scripts/print-pdf.sh public/cv-maxmanders.pdf
+      - name: upload-pdf
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-maxmanders-pdf
+          path: public/cv-maxmanders.pdf
       - name: aws-credentials
         if: github.ref == 'refs/heads/main'
         uses: aws-actions/configure-aws-credentials@v6

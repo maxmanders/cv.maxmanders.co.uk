@@ -1,24 +1,42 @@
 /*
- * Template Name: Orbit - Responsive Resume/CV Template for Developers
- * Version: 1.0
- * Author: Xiaoying Riley
- * Twitter: @3rdwave_themes
- * License: Creative Commons Attribution 3.0 License
- * Website: http://themes.3rdwavemedia.com/
-*/
-/* styles-6.css */
-/* ======= Base ======= */
+ * Print styles
+ *
+ * Lays the CV out as a single column on A4, for printing and for the PDF
+ * that CI generates. Uses the Nord palette from nord.css, with Polar Night
+ * text on white. Bootstrap's print styles force black text and transparent
+ * backgrounds with !important, so colours here need !important to win.
+ */
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+:root {
+  /* Polar Night */
+  --nord0: #2e3440;
+  --nord2: #434c5e;
+  --nord3: #4c566a;
+
+  /* Snow Storm */
+  --nord4: #d8dee9;
+
+  /* Frost */
+  --nord10: #5e81ac;
+}
+
+/* Base */
+html,
+body {
+  background: #fff !important;
+}
 body {
   font-family: 'Roboto', sans-serif;
-  color: #545E6C !important;
-  /* background: #f5f5f5 !important; */
-  font-size: 10pt;
-  /* padding: 30px; */
-  -webkit-font-smoothing: antialiased;
-  -webkit-print-color-adjust: exact; 
-  -moz-osx-font-smoothing: grayscale;
-  margin-top: 10mm;
-  height: 100%;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  color: var(--nord2) !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 h1,
 h2,
@@ -26,290 +44,232 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 700;
+  color: var(--nord0) !important;
 }
-a {
-  color: #2e4049 !important;
-  -webkit-transition: all 0.4s ease-in-out;
-  -moz-transition: all 0.4s ease-in-out;
-  -ms-transition: all 0.4s ease-in-out;
-  -o-transition: all 0.4s ease-in-out;
+p,
+li {
+  color: var(--nord2) !important;
 }
-a:hover {
-  text-decoration: underline;
-  color: #10171a !important;
-}
-a:focus {
+a,
+a:visited {
+  color: inherit !important;
   text-decoration: none;
 }
 a[href]:after {
   content: none !important;
 }
-p {
-  line-height: 1.5;
-  color: #545E6C !important;
-}
-li {
-  color: #545E6C !important;
-}
-.wrapper {
-  background: #fff !important;
-  max-width: 960px;
-  margin: 0 auto;
-  position: relative;
-  -webkit-box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  -moz-box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-}
-.sidebar-wrapper {
-  background: #4B6A78 !important;
-  color: #fff !important;
-}
-.sidebar-wrapper a {
-  color: #fff !important;
-}
-.sidebar-wrapper .profile-container {
-  padding: 30px;
-  background: rgba(0, 0, 0, 0.2) !important;
-  text-align: center;
-  color: #fff !important;
-}
-.sidebar-wrapper .name {
-  font-size: 12pt;
-  font-weight: 900;
-  margin-top: 0;
-  margin-bottom: 10px;
-  color: #fff !important
-}
-.sidebar-wrapper .tagline {
-  color: rgba(255, 255, 255, 0.6) !important;
-  font-size: 10pt;
-  font-weight: 400;
-  margin-top: 0;
+ul {
   margin-bottom: 0;
 }
-.sidebar-wrapper .profile {
-  margin-bottom: 15px;
+
+/* Layout: the sidebar's blocks join the main column so the education block
+   can move to the end */
+.wrapper {
+  display: flex;
+  flex-direction: column;
 }
-.sidebar-wrapper .contact-list .fa {
-  margin-right: 5px;
-  font-size: 14pt;
-  vertical-align: middle;
-  color: #fff !important;
+.sidebar-wrapper {
+  display: contents;
+}
+.profile-container {
+  order: 1;
+}
+.contact-container {
+  order: 2;
+}
+.main-wrapper {
+  order: 3;
+}
+.education-container {
+  order: 4;
+}
+
+/* Header */
+.profile-container {
+  text-align: center;
+}
+.profile-container .name {
+  font-size: 22pt;
+  font-weight: 700;
+  margin: 0;
+}
+.profile-container .tagline {
+  font-size: 11pt;
+  font-weight: 400;
+  color: var(--nord3) !important;
+  margin: 2pt 0 0;
+}
+#download-container {
+  display: none;
+}
+.contact-container {
+  margin: 8pt 0 14pt;
+  padding-bottom: 8pt;
+  border-bottom: 1.5pt solid var(--nord10);
+  text-align: center;
 }
 .contact-list {
-  display: inline-block;
-  text-align: center;
+  margin: 0;
+  font-size: 9pt;
 }
 .contact-list li {
-  text-align: center;
   display: inline-block;
-}
-.contact-list li {
-  padding: 0 10px;
-  border-right: 1px dotted #fff;
+  margin: 0 5pt;
+  white-space: nowrap;
 }
 .contact-list li br {
   display: none;
 }
-.sidebar-wrapper .contact-list li {
-  margin-bottom: 15px;
+.contact-list .fa {
+  color: var(--nord10) !important;
+  margin-right: 3pt;
 }
-.sidebar-wrapper .contact-list li:last-child {
-  margin-bottom: 0;
-}
-.sidebar-wrapper .contact-list .email .fa {
-  font-size: 14pt;
-  color: #fff !important;
-}
-.sidebar-wrapper .container-block {
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-.sidebar-wrapper .container-block-title {
-  text-transform: uppercase;
-  font-size: 16px;
-  font-weight: 700;
-  margin-top: 0;
-  margin-bottom: 15px;
-}
-.sidebar-wrapper .degree {
-  font-size: 14px;
-  margin-top: 0;
-  margin-bottom: 5px;
-  display: inline;
-}
+
+/* Sections */
+.section,
 .education-container {
-  display: inline;
+  margin-bottom: 12pt;
+}
+.section-title,
+.container-block-title {
+  font-size: 12pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0 0 7pt;
+  padding-bottom: 3pt;
+  border-bottom: 0.75pt solid var(--nord4);
+  break-after: avoid;
+}
+.section-title .fa {
+  width: 18pt;
+  height: 18pt;
+  line-height: 18pt;
+  margin-right: 5pt;
+  border-radius: 50%;
+  font-size: 9pt;
   text-align: center;
-  padding: 0;
+  vertical-align: 1pt;
+  color: #fff !important;
+  background: var(--nord10) !important;
+}
+/* The education title comes from the sidebar and has no icon element, so
+   add one to match the other section titles */
+.container-block-title:before {
+  content: "\f19d";
+  font-family: FontAwesome;
+  display: inline-block;
+  width: 18pt;
+  height: 18pt;
+  line-height: 18pt;
+  margin-right: 5pt;
+  border-radius: 50%;
+  font-size: 9pt;
+  text-align: center;
+  vertical-align: 1pt;
+  color: #fff !important;
+  background: var(--nord10) !important;
+}
+.summary p {
   margin: 0;
 }
-.education-container .container-block-title {
-  display: none;
+
+/* Experiences */
+.experiences-section .item {
+  margin-bottom: 8pt;
+  break-inside: avoid;
 }
-.sidebar-wrapper .education-container .item {
-  padding-bottom: 15px;
+.upper-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
-.sidebar-wrapper .education-container .item:last-child {
-  margin-bottom: 0;
-}
-.sidebar-wrapper .education-container .meta {
-  color: rgba(255, 255, 255, 0.6) !important;
+.job-title {
+  font-size: 10.5pt;
   font-weight: 500;
-  margin-bottom: 0px;
-  margin-top: 0;
-  display: inline;
+  margin: 0;
 }
-.sidebar-wrapper .education-container .time {
-  display: none;
+.time,
+.company {
+  color: var(--nord3) !important;
 }
-.sidebar-wrapper .language-container .lang-desc {
-  color: rgba(255, 255, 255, 0.6) !important;
+.time {
+  font-size: 9pt;
+  white-space: nowrap;
 }
-.sidebar-wrapper .languages-list {
-  margin-bottom: 0;
+.company {
+  margin-bottom: 2pt;
 }
-.sidebar-wrapper .languages-list li {
-  margin-bottom: 10px;
+.details p {
+  margin: 0;
 }
-.sidebar-wrapper .languages-list li:last-child {
-  margin-bottom: 0;
-}
-.sidebar-wrapper .interests-list {
-  margin-bottom: 0;
-}
-.sidebar-wrapper .interests-list li {
-  margin-bottom: 10px;
-}
-.sidebar-wrapper .interests-list li:last-child {
-  margin-bottom: 0;
-}
-.main-wrapper {
-  background: #fff !important;
-  padding: 60px;
-  /* page-break-before: always; */
-}
-.main-wrapper .section-title {
-  text-transform: uppercase;
-  font-size: 20px;
-  font-weight: 500;
-  color: #2e4049 !important;
-  position: relative;
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-.main-wrapper .section-title .fa {
-  width: 30px;
-  height: 30px;
-  margin-right: 8px;
-  display: inline-block;
-  color: #fff !important;
-  -webkit-border-radius: 50%;
-  -moz-border-radius: 50%;
-  -ms-border-radius: 50%;
-  -o-border-radius: 50%;
-  border-radius: 50%;
-  -moz-background-clip: padding;
-  -webkit-background-clip: padding-box;
-  background-clip: padding-box;
-  background: #2e4049 !important;
-  text-align: center;
-  padding-top: 8px;
-  font-size: 16px;
-  position: relative;
-  top: -2px;
-}
-.main-wrapper .section {
-  margin-bottom: 60px;
-  /* page-break-inside: avoid; */
+.details ul {
+  padding-left: 14pt;
 }
 
-.main-wrapper .item {
-  color: ##545E6C !important;
+/* Accomplishments */
+.accomplishments-section .item {
+  margin-bottom: 2pt;
 }
-.main-wrapper .experiences-section .item {
-  margin-bottom: 30px;
-}
-.main-wrapper .upper-row {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 2px;
-}
-.main-wrapper .job-title {
-  color: #3F4650 !important;
-  font-size: 16px;
-  margin-top: 0;
-  margin-bottom: 0;
+.project-title {
   font-weight: 500;
+  color: var(--nord0) !important;
 }
-.main-wrapper .time {
-  position: absolute;
-  right: 0;
-  top: 0;
-  color: #97AAC3 !important;
+.project-tagline {
+  color: var(--nord3) !important;
 }
-.main-wrapper .company {
-  margin-bottom: 10px;
-  color: #97AAC3 !important;
+
+/* Skills */
+.skills-section {
+  break-inside: avoid;
 }
-.main-wrapper .project-title {
-  font-size: 16px;
-  font-weight: 400;
-  margin-top: 0;
-  margin-bottom: 5px;
-}
-.item .project-tagline {
-  color: #545E6C !important;
-}
-.main-wrapper .accomplishments-section .intro {
-  margin-bottom: 30px;
-}
-.main-wrapper .accomplishments-section .item {
-  margin-bottom: 15px;
-  color: #545E6C !important;
+.skillset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16pt;
+  row-gap: 5pt;
 }
 .skillset .item {
-  margin-bottom: 0px;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 .skillset .level-title {
-  font-size: 14px;
-  margin-top: 0;
-  margin-bottom: 12px;
-  display: inline-block;
-  float: left;
-  width: 30%;
-  color: #545E6C !important;
+  flex: 0 0 55%;
+  font-size: 9pt;
+  font-weight: 400;
+  margin: 0;
+  padding-right: 6pt;
+  color: var(--nord2) !important;
 }
 .skillset .level-bar {
-  height: 12px;
-  background: #f5f5f5 !important;
-  display: inline-block;
-  width: 70%;
-  float: left;
-  position: relative;
-  line-height: 0;
+  flex: 1;
+  height: 6pt;
+  background: var(--nord4) !important;
 }
 .skillset .level-bar-inner {
-  height: 12px;
-  background: #6c92a3 !important;
-}
-footer {
-  display: none !important;
-}
-@media print {
-  *,
-  *:before,
-  *:after {
-    color: #fff !important;
-    text-shadow: none !important;
-    background: transparent !important;
-    -webkit-box-shadow: none !important;
-            box-shadow: none !important;
-  }
+  height: 6pt;
+  background: var(--nord10) !important;
 }
 
-#download-container {
-  display: none !important;
+/* Education */
+.education-container {
+  break-inside: avoid;
+}
+.education-container .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.education-container .degree {
+  font-size: 10.5pt;
+  font-weight: 500;
+  margin: 0;
+}
+.education-container .meta {
+  font-size: 9.5pt;
+  font-weight: 400;
+  color: var(--nord3) !important;
+  margin: 0 auto 0 6pt;
+}
+.education-container .time {
+  font-size: 9pt;
 }
